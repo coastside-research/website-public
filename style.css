@@ -1,0 +1,125 @@
+:root {
+  --ink: #26343b;
+  --muted: #66757c;
+  --line: #dcdcd4;
+  --sea: #3f6f78;
+  --paper: #f3f1eb;
+  --bg: #f7f5ef;
+}
+@media (prefers-color-scheme: dark) {
+  /* Mac では暗い地の明るい文字が太って見えるので細くする */
+  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  :root {
+    --ink: #e7ebec;
+    --muted: #a2afb3;
+    --line: #2e3a3f;
+    --sea: #9cc5cb;
+    --paper: #1a2226;
+    --bg: #12191c;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif;
+  line-height: 1.9;
+  letter-spacing: .02em;
+}
+a { color: var(--sea); }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+.serif { font-family: "Source Serif 4", "Times New Roman", serif; }
+
+/* 缶のラベルのように、余白のある地に絵を一枚置き、空に社名を載せる */
+.label { max-width: 760px; margin: 0 auto; padding: 32px 20px 0; }
+.painting { position: relative; margin: 0; }
+/* 縦を詰めた横長の帯にする。空の上の方を切り、波打ち際と砂浜は残す */
+.painting img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  object-position: 50% 100%;
+  background: #e6e9ea;
+}
+.painting .mark {
+  position: absolute;
+  top: 13%;
+  left: 6%;
+  right: 6%;
+  color: #26343b;
+}
+.mark h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
+  letter-spacing: .04em;
+  line-height: 1.2;
+}
+.mark .lead {
+  margin: 10px 0 0;
+  font-size: .85rem;
+  letter-spacing: .06em;
+  color: #46555b;
+}
+/* 暗い地では、空ほど濃く夜の色を重ね、波打ち際と砂浜は元の色を残す（日暮れの海辺）。
+   上の社名の色を上書きするので、この位置に置く */
+@media (prefers-color-scheme: dark) {
+  .painting img { filter: brightness(.8) saturate(.8); }
+  .painting::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    aspect-ratio: 3 / 1; /* 絵と同じ高さだけ覆う（狭い画面では下の社名にかからないように） */
+    background: linear-gradient(to bottom, rgba(10, 28, 42, .7), rgba(10, 28, 42, .35) 45%, rgba(10, 28, 42, .1));
+    pointer-events: none;
+  }
+  .painting .mark { color: #eef1f2; z-index: 1; }
+  .mark .lead { color: #d3dcdf; }
+}
+
+/* 下層ページの見出し。帯は使わず、社名とページ名を並べるだけにする */
+.page-head { padding-top: 48px; padding-bottom: 8px; }
+.page-head .home { margin: 0; font-size: 1.35rem; letter-spacing: .04em; }
+.page-head .home a { text-decoration: none; color: var(--ink); }
+.page-head h1 { margin: 20px 0 0; font-size: 1.1rem; font-weight: 400; }
+.page-head + main section:first-child { padding-top: 24px; }
+
+/* 本文は少しだけ小さくする */
+main { font-size: .9rem; }
+main section { padding: 48px 0 8px; }
+/* 見出しは本文と同じ書体・大きさにし、色だけで区別する */
+h2 {
+  font-size: 1em;
+  font-weight: 400;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+.plain { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.plain li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.table { display: grid; grid-template-columns: 9em 1fr; margin: 0; border-top: 1px solid var(--line); }
+.table dt, .table dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.table dt { color: var(--muted); }
+.sub { color: var(--muted); font-size: .85rem; }
+.muted { color: var(--muted); }
+footer { margin-top: 72px; padding: 0 0 40px; font-size: .85rem; color: var(--muted); }
+/* 区切り線も本文と同じ幅にそろえる */
+footer .wrap { display: flex; gap: 16px; justify-content: space-between; flex-wrap: wrap; }
+footer .wrap::before { content: ""; flex-basis: 100%; border-top: 1px solid var(--line); margin-bottom: 8px; }
+
+@media (max-width: 600px) {
+  .label { padding: 16px 16px 0; }
+  .wrap { padding: 0 16px; }
+  /* 小さな画面では絵の上に文字を載せず、絵の下に置く */
+  .painting img, .painting::after { aspect-ratio: 2 / 1; }
+  .painting .mark { position: static; padding: 24px 0 0; color: var(--ink); }
+  .mark .lead { color: var(--muted); }
+  .table { grid-template-columns: 1fr; }
+  .table dt { border-bottom: none; padding-bottom: 0; font-size: .85rem; }
+  .table dd { padding-top: 2px; }
+}
+
+section > * + h2 { margin-top: 36px; }
